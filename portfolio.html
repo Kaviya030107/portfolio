@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kaviya – Portfolio</title>
+  <meta name="description" content="Personal portfolio of Kaviya – projects, skills, and contact." />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand"><span class="dot"></span> <span>Kaviya</span></a>
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-wrap">
+        <div>
+          <h1 class="hi">Hi, I’m Kaviya </h1>
+          <h1 id="intro-title" class="title">A Full stack developer</h1>
+          <p class="lede"> Passionate about building web development </p>
+          <div class="cta">
+            <a class="btn" href="resume.pdf" target="_blank" rel="noopener"> Resume</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="avatar"></div>
+          <div class="hero-stats">
+            <div class="chip">5+ Projects</div>
+            <div class="chip">Open to Work</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <p class="section-sub">A quick intro and what I’m great at.</p>
+      <div class="about">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>I’m a developer/designer who enjoys turning problems into elegant solutions. I focus on accessibility, performance, and maintainable code.</p>
+        </div>
+        <div class="card">
+          <h3>What I Do</h3>
+          <ul>
+            <li>Responsive websites & landing pages</li>
+            <li>UI components & design systems</li>
+            <li>Performance tuning & SEO basics</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">Skills</h2>
+      <p class="section-sub">Tools and technologies I use regularly.</p>
+      <div class="chips" role="list">
+        <span class="chip" role="listitem">Python</span>
+        <span class="chip" role="listitem">HTML</span>
+        <span class="chip" role="listitem">CSS</span>
+        <span class="chip" role="listitem">SQL</span>
+        <span class="chip" role="listitem">Git</span>
+        <span class="chip" role="listitem">GitHub</span>
+      </div>
+    </section>
+
+   
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Click any project to see options.</p>
+      <div class="grid">
+        <article class="project" onclick="openModal('Project One','https://p.com/project1','https://github.com/example/project1')">
+          <div class="thumb"></div>
+          <div class="content">
+            <h3>Project One</h3>
+            <p>Landing page with animations.</p>
+          </div>
+        </article>
+
+        <article class="project" onclick="openModal('Project Two','https://example.com/project2','https://github.com/example/project2')">
+          <div class="thumb"></div>
+          <div class="content">
+            <h3>Project Two</h3>
+            <p>Dashboard UI with charts.</p>
+          </div>
+        </article>
+
+        <article class="project" onclick="openModal('Project Three','https://example.com/project3','https://github.com/example/project3')">
+          <div class="thumb"></div>
+          <div class="content">
+            <h3>Project Three</h3>
+            <p>eCommerce prototype.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modal-title"></h3>
+      <div class="modal-actions">
+        <a id="view-project" class="btn primary" target="_blank">View Project</a>
+        <a id="view-code" class="btn" target="_blank">View Code</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">© <span id="y"></span> Your Name. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    function openModal(title, projectLink, codeLink){
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('view-project').href = projectLink;
+      document.getElementById('view-code').href = codeLink;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal(){
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    window.onclick = function(event){
+      const modal = document.getElementById('modal');
+      if(event.target == modal){
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
